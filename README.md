@@ -1,5 +1,7 @@
 # DSH Module Harness
 
+本项目授权 DSH Plugin（https://dsh-plugin.org/）收录本仓库，并在该站展示插件信息
+
 A third-party module-management plugin for DeepSeek Harness, with module controls, workspace association, process launch, and a web workbench. Tool availability is governed by the host deployment; this package does not include a policy engine.
 
 > This is an independently maintained community plugin, not an official DeepSeek product.
@@ -16,6 +18,14 @@ A third-party module-management plugin for DeepSeek Harness, with module control
 
 In DSH, open the sidebar's **Plugins** page, choose **Add plugin → Install third-party plugin**, and enter `dsh-module-harness`. This installs and registers the npm package as a DSH bundle. A plain `npm install dsh-module-harness` only adds the package to a Node project; it does not enable the plugin in a DSH profile.
 
+For the web profile, install from the command line with:
+
+```sh
+dsh plugin --profile web add dsh-module-harness
+```
+
+（0.1.1 发布后生效）
+
 Configure the module root with `DSH_MODULE_ROOT`; by default, the plugin looks for `modules/` beside its installed entry point.
 
 For local development:
@@ -27,6 +37,12 @@ DSH_MODULE_ROOT=./ npm test
 ```
 
 On Windows PowerShell, set the variable with `$env:DSH_MODULE_ROOT = (Get-Location).Path` before starting DSH.
+
+## Installation, compatibility, and boundaries
+
+- **Compatibility:** `@deepseek-ai/dsh` `^0.2.1-rc.2` (declared as an optional peer dependency).
+- **License:** MIT; see [`LICENSE`](LICENSE).
+- **Policy boundary:** This package does not include a tool policy engine. Tool availability is governed by the host deployment.
 
 ## Modules
 
