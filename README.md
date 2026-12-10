@@ -12,7 +12,11 @@ A third-party module-management plugin for DeepSeek Harness, with module control
 
 ## Quick start
 
-Install `dsh-module-harness` through the DSH Plugin Manager, or add it as a profile bundle using the package's published npm name. Configure the module root with `DSH_MODULE_ROOT`; by default, the plugin looks for `modules/` beside its installed entry point.
+### Install in DSH
+
+In DSH, open the sidebar's **Plugins** page, choose **Add plugin → Install third-party plugin**, and enter `dsh-module-harness`. This installs and registers the npm package as a DSH bundle. A plain `npm install dsh-module-harness` only adds the package to a Node project; it does not enable the plugin in a DSH profile.
+
+Configure the module root with `DSH_MODULE_ROOT`; by default, the plugin looks for `modules/` beside its installed entry point.
 
 For local development:
 

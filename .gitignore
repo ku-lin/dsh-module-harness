@@ -1,5 +1,7 @@
 node_modules/
 workbench/dist-embed/
+workbench/dist/
+*.tsbuildinfo
 workbench/assets/
 _perf/
 _out/
