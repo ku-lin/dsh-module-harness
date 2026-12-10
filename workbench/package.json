@@ -1,0 +1,29 @@
+{
+  "name": "module-workbench",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "妯″潡宸ヤ綔鍙帮細妯″潡 / 宸ュ尯 / 杩涚▼ 鐨勬搷浣滃彴锛堢幓鐠冩嫙鎬侊紝鍙傜収 creator-dashboard 鐨勮瑙夎瑷€锛屼俊鎭灦鏋勭嫭绔嬶級",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 3200",
+    "api": "node server.mjs",
+    "build": "tsc -b && vite build && vite build -c vite.embed.config.ts && node scripts/build-client.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 3201"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^2.5.4"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}

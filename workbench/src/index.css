@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── 画布 ────────────────────────────────────────────────────────────────
+   工作台是全屏操作台，不是"居中的一张卡"：壁纸铺满视口当环境光，玻璃面板浮在上面。
+   接进 DSH 时这张壁纸由 dream-skin 自己铺，删掉 .wp-layer 其余规则不变。 */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #07060a;
+  color: #f4f2f8;
+  font-family: 'Geist', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.wp-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url('/wallpaper.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* 壁纸之上再压一层很轻的暗角：只是让四角收一点，不遮壁纸本身。 */
+.wp-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 100% at 50% 30%, transparent 42%, rgba(0, 0, 0, 0.34) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.30));
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+/* 内嵌进 DSH 时的容器：整块工作台铺满宿主给的面板区域，自带一层玻璃底。
+   DSH 自己有壁纸/主题，这里只叠材质，不铺极光（避免把用户壁纸盖掉）。 */
+.wb-embed {
+  height: 100%;
+  width: 100%;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  background: rgba(8, 7, 12, 0.55);
+  backdrop-filter: blur(34px) saturate(118%);
+  -webkit-backdrop-filter: blur(34px) saturate(118%);
+}
+
+/* 细滚动条：工作台里工区/模块会很多，滚动条要存在但不抢戏。 */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}

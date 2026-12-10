@@ -1,0 +1,17 @@
+﻿{
+  "id": "example",
+  "name": "Example module",
+  "isolation": "scope",
+  "desc": "Generic example module; customize for your workspace.",
+  "icon": "cube",
+  "order": 100,
+  "autostart": false,
+  "launch": {
+    "command": "node",
+    "args": ["server.mjs", "--port", "{port}"],
+    "cwd": "${MODULE_WORKSPACE}",
+    "port": 8101,
+    "healthPath": "/health",
+    "title": "Example app"
+  }
+}
